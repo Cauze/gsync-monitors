@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G-SYNC Monitor List</title>
+    <meta
+      name="description"
+      content="Search and filter every NVIDIA-certified G-SYNC, G-SYNC ULTIMATE and G-SYNC Compatible display, with panel type, resolution and variable refresh range."
+    />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16">
+            <path
+              d="M1 2.5h14v10H1v-10Zm1.6 1.6v6.8h10.8V4.1H2.6Zm2 1.1h6.8v4.6H4.6V5.2Zm1.5 1.5v1.6h3.8V6.7H6.1Z"
+            />
+          </svg>
+        </div>
+        <div class="titles">
+          <h1>G-SYNC Monitor List</h1>
+          <span>NVIDIA-certified displays, updated from source</span>
+        </div>
+        <div class="top-actions">
+          <div class="count"><b id="shown">0</b> of <span id="total">0</span> monitors</div>
+          <button class="btn" id="csvBtn" type="button">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M8 1.5v8m0 0 3-3m-3 3-3-3M2 11v2.5h12V11" />
+            </svg>
+            Export
+          </button>
+          <button class="btn" id="resetBtn" type="button">Reset</button>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" /><path d="M10.5 10.5 14 14" /></svg>
+          <input
+            id="q"
+            type="text"
+            placeholder="Search model or manufacturer"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search model or manufacturer"
+          />
+          <kbd>/</kbd>
+        </div>
+
+        <div class="filters" id="filters">
+          <div class="filter">
+            <button class="fbtn" type="button" data-kind="type" aria-expanded="false" aria-haspopup="true">
+              Type<span class="n">0</span>
+              <svg class="chev" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" /></svg>
+            </button>
+          </div>
+          <div class="filter">
+            <button class="fbtn" type="button" data-kind="mfr" aria-expanded="false" aria-haspopup="true">
+              Manufacturer<span class="n">0</span>
+              <svg class="chev" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" /></svg>
+            </button>
+          </div>
+          <div class="filter">
+            <button class="fbtn" type="button" data-kind="panel" aria-expanded="false" aria-haspopup="true">
+              Panel<span class="n">0</span>
+              <svg class="chev" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" /></svg>
+            </button>
+          </div>
+          <div class="filter">
+            <button class="fbtn" type="button" data-kind="res" aria-expanded="false" aria-haspopup="true">
+              Resolution<span class="n">0</span>
+              <svg class="chev" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" /></svg>
+            </button>
+          </div>
+          <div class="filter">
+            <button class="fbtn" type="button" data-kind="size" aria-expanded="false" aria-haspopup="true">
+              Size<span class="n">0</span>
+              <svg class="chev" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" /></svg>
+            </button>
+          </div>
+          <div class="filter">
+            <button class="fbtn" type="button" data-kind="hdr" aria-expanded="false" aria-haspopup="true">
+              HDR<span class="n">0</span>
+              <svg class="chev" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-right" id="filterSummary"></div>
+      </div>
+
+      <div class="chips" id="chips"></div>
+
+      <div class="tablewrap" id="tablewrap">
+        <table id="tbl">
+          <colgroup>
+            <col style="width: 10.5%" />
+            <col style="width: 9%" />
+            <col style="width: 20%" />
+            <col style="width: 5%" />
+            <col style="width: 6%" />
+            <col style="width: 10%" />
+            <col style="width: 13.5%" />
+            <col style="width: 5%" />
+            <col style="width: 7%" />
+            <col style="width: 7%" />
+            <col style="width: 7%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" data-key="type"><button type="button">Type <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="mfr"><button type="button">Manufacturer <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="model"><button type="button">Model <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="size" class="r"><button type="button">Size <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="panel"><button type="button">Panel <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="res"><button type="button">Resolution <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="vmax"><button type="button">VRR range <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="hdr"><button type="button">HDR <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="od"><button type="button">Overdrive <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="inp"><button type="button">Input <span class="ar">▲</span></button></th>
+              <th scope="col" data-key="drv"><button type="button">Driver <span class="ar">▲</span></button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <div class="empty" id="loading">
+          <span class="spinner" aria-hidden="true"></span>
+          <b>Loading monitors</b>
+          <span>Fetching the certified list from NVIDIA.</span>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2" /><path d="M8 20.5h8M12 17v3.5" /></svg>
+          <b>No monitors match these filters</b>
+          <span>Try removing a filter or widening the size range.</span>
+          <button type="button" id="emptyReset">Clear all filters</button>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span
+          >Source:
+          <a href="https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/specs/" target="_blank" rel="noopener"
+            >nvidia.com G-SYNC monitor list</a
+          ></span
+        >
+        <span id="dataStatus">Starting…</span>
+        <span class="sp">Blank type in NVIDIA's data = native G-SYNC</span>
+        <span><kbd>/</kbd> search</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
