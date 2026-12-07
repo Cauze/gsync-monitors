@@ -87,4 +87,7 @@ git config --local include.path ../.gitconfig
 
 ## Licence
 
-Data belongs to NVIDIA. Code is provided as-is for personal use.
+MIT — see [LICENSE](LICENSE).
+
+The monitor data itself belongs to NVIDIA and is fetched from their public
+G-SYNC list; it is not covered by this licence.
